@@ -1,288 +1,182 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090909">
-<title>DZ ÚLTIMO DIA</title>
-
+<meta name="theme-color" content="#020805">
+<title>DZ HACKER | SYSTEM BREACH</title>
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;
- background:#090909;
- color:white;
- font-family:Arial,sans-serif;
- min-height:100vh;
- display:flex;
- justify-content:center;
- align-items:center;
- padding:20px;
+ margin:0;background:#020805;color:#00ff75;
+ font-family:monospace;min-height:100vh;
+ padding:18px;
 }
-.container{
- width:100%;
- max-width:440px;
- text-align:center;
-}
-.logo{
- color:#ff2929;
- font-size:14px;
- letter-spacing:5px;
- font-weight:bold;
-}
-.skull{
- font-size:75px;
- margin:25px 0 10px;
- filter:drop-shadow(0 0 20px #a00000);
-}
-h1{
- font-size:35px;
- margin:10px 0;
- letter-spacing:2px;
-}
-h1 span{color:#ff2929}
-.subtitle{
- color:#aaa;
- font-size:14px;
- line-height:1.6;
- margin-bottom:28px;
-}
+.container{max-width:650px;margin:auto}
+header{text-align:center;padding:22px 0}
+.logo{font-size:13px;letter-spacing:5px;color:#00ff75}
+h1{font-size:35px;letter-spacing:3px;margin:15px 0}
+h1 span{color:#fff;text-shadow:0 0 15px #00ff75}
+.sub{color:#638d70;font-size:12px}
 .panel{
- background:#151515;
- border:1px solid #333;
- border-radius:17px;
- padding:22px;
- box-shadow:0 0 35px #40000030;
+ border:1px solid #075a2b;background:#031109;
+ border-radius:12px;padding:18px;margin-top:15px;
+ box-shadow:0 0 25px #00ff7510;
 }
-label{
- display:block;
- text-align:left;
- color:#ccc;
- font-size:13px;
- margin:12px 0 7px;
+.status{display:flex;justify-content:space-between;
+ font-size:11px;color:#8bba98}
+.dot{color:#00ff75}
+.terminal{
+ height:300px;overflow:auto;background:#010402;
+ border:1px solid #174526;border-radius:8px;
+ padding:15px;margin-top:18px;
+ font-size:12px;line-height:1.8;
 }
-input{
- width:100%;
- padding:15px;
- background:#080808;
- border:1px solid #444;
- border-radius:9px;
- color:white;
- font-size:16px;
- outline:none;
-}
-input:focus{border-color:#ff2929}
+.line{color:#00e66a}
+.dim{color:#54745d}
+.red{color:#ff4141}
 button{
- width:100%;
- padding:16px;
- margin-top:20px;
- background:#d71920;
- border:0;
- border-radius:9px;
- color:white;
- font-weight:bold;
- font-size:15px;
- cursor:pointer;
- letter-spacing:1px;
+ width:100%;padding:17px;margin-top:17px;
+ background:#00d85e;color:#001b0b;
+ border:0;border-radius:7px;font-weight:bold;
+ font-size:14px;letter-spacing:2px;cursor:pointer;
 }
-button:active{transform:scale(.98)}
-.warning{
- font-size:11px;
- color:#777;
- line-height:1.5;
- margin-top:18px;
+button:disabled{opacity:.5}
+.progress{
+ height:8px;background:#102518;
+ border-radius:10px;margin-top:17px;overflow:hidden;
 }
-#loading,#result{display:none}
-.loader{
- font-size:40px;
- animation:pulse 1s infinite;
- margin:20px;
-}
-@keyframes pulse{
- 50%{transform:scale(1.2);opacity:.4}
-}
-.result-card{
- background:linear-gradient(145deg,#250808,#111);
- border:1px solid #a52222;
- border-radius:16px;
- padding:24px 18px;
- margin-top:20px;
-}
-.result-card h2{
- color:#ff3636;
- font-size:24px;
-}
-.result-label{
- color:#aaa;
- font-size:12px;
- letter-spacing:2px;
- margin-top:22px;
-}
-.result-value{
- font-size:24px;
- font-weight:bold;
- margin-top:8px;
-}
-.cause{
- color:#ff7777;
- font-size:19px;
- line-height:1.5;
- margin-top:10px;
-}
-.disclaimer{
- font-size:11px;
- color:#999;
- line-height:1.5;
- margin-top:20px;
-}
-.secondary{
- background:#252525;
- border:1px solid #444;
-}
-footer{
- color:#555;
- font-size:11px;
- margin-top:30px;
-}
+.bar{height:100%;width:0;background:#00ff75;
+ transition:width .3s;box-shadow:0 0 12px #00ff75}
+#result{display:none;text-align:center}
+.big{font-size:45px}
+.result-title{color:white;font-size:23px}
+footer{text-align:center;color:#46634d;
+ font-size:10px;margin:30px 0}
+.small{font-size:11px;color:#63836b;line-height:1.6}
 </style>
 </head>
-
 <body>
 <div class="container">
 
- <div class="logo">DZ PRODUCTIONS</div>
- <div class="skull">💀</div>
+<header>
+ <div class="logo">DZ TECHNOLOGY</div>
+ <h1>DZ <span>HACKER</span></h1>
+ <div class="sub">SYSTEM BREACH // SIMULADOR DIGITAL</div>
+</header>
 
- <h1>DZ <span>ÚLTIMO DIA</span></h1>
-
- <p class="subtitle">
- Você tem coragem de descobrir o que o destino
- preparou para você?
- </p>
-
- <div class="panel" id="form">
-  <label>Como você se chama?</label>
-  <input id="nome" placeholder="Digite seu nome">
-
-  <label>Quantos anos você tem?</label>
-  <input id="idade" type="number" min="1" max="120"
-  placeholder="Sua idade">
-
-  <button onclick="revelar()">REVELAR MEU DESTINO</button>
-
-  <div class="warning">
-   ⚠️ Este site é uma brincadeira de entretenimento.
-   Nenhum resultado representa uma previsão real.
-  </div>
+<div class="panel">
+ <div class="status">
+  <span>● SISTEMA ONLINE</span>
+  <span>VERSÃO 1.0</span>
  </div>
 
- <div id="loading">
-  <div class="loader">💀</div>
-  <h2>CONSULTANDO SEU DESTINO...</h2>
-  <p style="color:#999">O além está preparando sua resposta.</p>
+ <div class="terminal" id="terminal">
+  <div class="line">DZ SYSTEM BOOT...</div>
+  <div class="dim">Inicializando ambiente visual...</div>
+  <div class="line">Pronto para iniciar simulação.</div>
+  <br>
+  <div class="dim">Aguardando comando do usuário_</div>
  </div>
+
+ <div class="progress">
+  <div class="bar" id="bar"></div>
+ </div>
+
+ <div class="status" style="margin-top:9px">
+  <span>PROGRESSO</span>
+  <span id="percent">0%</span>
+ </div>
+
+ <button id="start" onclick="startSimulation()">
+  ▶ INICIAR INVASÃO
+ </button>
 
  <div id="result">
-  <div class="result-card">
-   <div style="font-size:45px">☠️</div>
-   <h2 id="titulo"></h2>
-
-   <div class="result-label">SEU ÚLTIMO DIA (FICTÍCIO)</div>
-   <div class="result-value" id="data"></div>
-
-   <div class="result-label">IDADE FINAL DA SIMULAÇÃO</div>
-   <div class="result-value" id="anos"></div>
-
-   <div class="result-label">CAUSA DO SEU FIM</div>
-   <div class="cause" id="causa"></div>
-
-   <div class="disclaimer">
-    😂 RESULTADO TOTALMENTE ALEATÓRIO E FICTÍCIO.
-    O DZ ÚLTIMO DIA não prevê mortes nem acontecimentos reais.
-   </div>
-  </div>
-
-  <button onclick="compartilhar()">COMPARTILHAR RESULTADO</button>
-  <button class="secondary" onclick="novamente()">TESTAR NOVAMENTE</button>
+  <div class="big">☠️</div>
+  <div class="result-title">SIMULAÇÃO CONCLUÍDA</div>
+  <p class="line">Você desbloqueou o nível hacker lendário!</p>
+  <button onclick="share()">COMPARTILHAR RESULTADO</button>
+  <button onclick="location.reload()" style="background:#163923;color:#00ff75">
+   REINICIAR SISTEMA
+  </button>
  </div>
+</div>
 
- <footer>© 2026 DZ ÚLTIMO DIA · Apenas uma brincadeira</footer>
+<div class="panel small">
+ <strong>AVISO DO SISTEMA</strong><br><br>
+ Este é um simulador de entretenimento. Todos os códigos,
+ acessos e resultados são fictícios. Nenhum dispositivo,
+ conta ou rede é acessado.
+</div>
+
+<footer>© 2026 DZ HACKER — SYSTEM BREACH</footer>
 </div>
 
 <script>
-const causas = [
- "Vai morrer de tanto rir de uma piada ruim. 😂",
- "Vai tropeçar tentando impressionar alguém. 🤣",
- "Vai morrer de curiosidade querendo saber de tudo. 👀",
- "Vai ser derrotado por uma panela de pressão. 🍲",
- "Vai gastar toda a energia dançando na festa. 💃",
- "Vai morrer de vergonha depois de mandar mensagem para a pessoa errada. 📱",
- "Vai passar a vida procurando o celular que está na mão. 😂",
- "Vai ser vítima de uma guerra contra os mosquitos. 🦟",
- "Vai rir tanto que vai esquecer até o próprio nome. 🤣",
- "Vai tentar correr atrás do ônibus e perder a dignidade. 🚌"
+const messages=[
+ "Conectando ao ambiente de simulação...",
+ "Inicializando terminal virtual...",
+ "Analisando firewall fictício...",
+ "Verificando protocolos de demonstração...",
+ "Carregando matriz de segurança...",
+ "Executando sequência visual...",
+ "Gerando identificador fictício...",
+ "Criptografia cenográfica ativada...",
+ "Preparando relatório da simulação...",
+ "Acesso de demonstração autorizado!",
+ "Todas as etapas foram concluídas."
 ];
 
-function revelar(){
- const nome=document.getElementById("nome").value.trim();
- const idade=Number(document.getElementById("idade").value);
+let running=false;
 
- if(!nome){
-  alert("Digite seu nome primeiro!");
-  return;
- }
- if(!Number.isInteger(idade)||idade<1||idade>120){
-  alert("Digite uma idade válida!");
-  return;
- }
-
- document.getElementById("form").style.display="none";
- document.getElementById("loading").style.display="block";
-
- setTimeout(()=>{
-  const idadeFinal=idade+Math.floor(Math.random()*41)+40;
-  const hoje=new Date();
-  const data=new Date(hoje);
-  data.setFullYear(data.getFullYear()+(idadeFinal-idade));
-  data.setDate(data.getDate()+Math.floor(Math.random()*365));
-
-  const formatada=data.toLocaleDateString("pt-BR");
-
-  document.getElementById("titulo").textContent=
-   nome+", o destino falou!";
-
-  document.getElementById("data").textContent=formatada;
-  document.getElementById("anos").textContent=idadeFinal+" anos";
-  document.getElementById("causa").textContent=
-   causas[Math.floor(Math.random()*causas.length)];
-
-  document.getElementById("loading").style.display="none";
-  document.getElementById("result").style.display="block";
- },3000);
+function addLine(message){
+ const terminal=document.getElementById("terminal");
+ const line=document.createElement("div");
+ line.className="line";
+ line.textContent="> "+message;
+ terminal.appendChild(line);
+ terminal.scrollTop=terminal.scrollHeight;
 }
 
-function compartilhar(){
- const texto=
- "💀 O DZ ÚLTIMO DIA revelou meu destino!\n"+
- document.getElementById("titulo").textContent+"\n"+
- "📅 Data fictícia: "+document.getElementById("data").textContent+"\n"+
- "☠️ Causa: "+document.getElementById("causa").textContent+
- "\n😂 Faça seu teste também!";
+function startSimulation(){
+ if(running)return;
+ running=true;
 
+ const button=document.getElementById("start");
+ const result=document.getElementById("result");
+ const bar=document.getElementById("bar");
+ const percent=document.getElementById("percent");
+
+ button.disabled=true;
+ button.textContent="SIMULAÇÃO EM ANDAMENTO...";
+
+ let step=0;
+ const timer=setInterval(()=>{
+  addLine(messages[step]);
+  step++;
+  let progress=Math.round(step/messages.length*100);
+  bar.style.width=progress+"%";
+  percent.textContent=progress+"%";
+
+  if(step>=messages.length){
+   clearInterval(timer);
+   button.style.display="none";
+   result.style.display="block";
+   addLine("SIMULAÇÃO FINALIZADA COM SUCESSO.");
+  }
+ },850);
+}
+
+function share(){
+ const text="😈 Acabei de completar o desafio DZ HACKER! SYSTEM BREACH. Faça sua simulação também!";
  if(navigator.share){
-  navigator.share({title:"DZ ÚLTIMO DIA",text:texto});
+  navigator.share({title:"DZ HACKER",text:text});
  }else{
-  window.open("https://wa.me/?text="+encodeURIComponent(texto));
+  window.open("https://wa.me/?text="+encodeURIComponent(text));
  }
-}
-
-function novamente(){
- document.getElementById("result").style.display="none";
- document.getElementById("form").style.display="block";
- document.getElementById("nome").value="";
- document.getElementById("idade").value="";
 }
 </script>
 </body>
 </html>
+
