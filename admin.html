@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -7,26 +6,20 @@
 <meta name="theme-color" content="#151515">
 <title>DZ19 | Administração</title>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{
- --black:#151515;
- --black2:#202020;
- --red:#d52e3b;
- --yellow:#f2c94c;
- --bg:#f5f5f5;
- --white:#fff;
- --text:#242424;
- --muted:#858585;
- --line:#ededed;
+ --black:#151515;--black2:#202020;--red:#d52e3b;
+ --yellow:#f2c94c;--bg:#f5f5f5;--white:#fff;
+ --text:#242424;--muted:#858585;--line:#ededed;
  --green:#188653;
 }
 body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text)}
-button,input,select{font:inherit}
+button,input,select,textarea{font:inherit}
 button{cursor:pointer;border:0}
 .layout{min-height:100vh}
-
-/* MENU */
 .sidebar{
  position:fixed;left:0;top:0;bottom:0;width:235px;
  background:var(--black);color:white;padding:25px 15px;
@@ -39,8 +32,7 @@ button{cursor:pointer;border:0}
 .nav-btn{
  display:flex;align-items:center;gap:12px;width:100%;
  background:transparent;color:#aaa;text-align:left;
- padding:13px 12px;border-radius:7px;margin:3px 0;
- font-size:13px;transition:.2s
+ padding:13px 12px;border-radius:7px;margin:3px 0;font-size:13px
 }
 .nav-btn:hover{background:#292929;color:white}
 .nav-btn.active{background:var(--red);color:white}
@@ -50,26 +42,19 @@ button{cursor:pointer;border:0}
 .avatar{width:36px;height:36px;border-radius:8px;background:var(--yellow);color:#171717;display:grid;place-items:center;font-weight:900}
 .profile strong{font-size:12px;display:block}
 .profile small{font-size:10px;color:#888}
-
-/* CONTEÚDO */
 .main{margin-left:235px;padding:27px;max-width:1600px}
 .topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}
 .topbar h1{font-size:23px}
 .topbar p{font-size:12px;color:var(--muted);margin-top:5px}
-.top-actions{display:flex;align-items:center;gap:10px}
+.top-actions{display:flex;align-items:center;gap:8px}
 .store-pill{background:#e6f5ed;color:var(--green);padding:9px 12px;border-radius:6px;font-size:11px;font-weight:bold}
 .mobile-menu{display:none;background:var(--black);color:white;padding:10px 12px;border-radius:6px}
 .page{display:none}
 .page.active{display:block}
 .section-title{font-size:17px;font-weight:bold;margin-bottom:6px}
 .muted{font-size:12px;color:var(--muted)}
-
-/* DASHBOARD */
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:20px}
-.stat-card,.panel{
- background:white;border:1px solid var(--line);
- border-radius:9px;padding:18px
-}
+.stat-card,.panel{background:white;border:1px solid var(--line);border-radius:9px;padding:18px}
 .stat-card{border-top:3px solid var(--red)}
 .stat-top{display:flex;justify-content:space-between;align-items:center}
 .stat-top small{font-size:11px;color:var(--muted)}
@@ -77,55 +62,45 @@ button{cursor:pointer;border:0}
 .stat-card h2{font-size:24px;margin:16px 0 5px}
 .stat-card .change{font-size:10px;color:#999}
 .dashboard-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:14px}
-.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}
+.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px;gap:10px}
 .panel h3{font-size:14px}
-.chart{height:175px;display:flex;align-items:end;gap:12px;padding:10px 4px 0;border-bottom:1px solid var(--line)}
-.bar-wrap{height:100%;flex:1;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:7px}
-.bar{width:65%;max-width:32px;background:#e9a0a5;border-radius:4px 4px 0 0}
-.bar.highlight{background:var(--red)}
-.bar-wrap small{font-size:9px;color:#999}
-.order-mini{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-size:12px}
+.order-mini{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-size:12px;gap:8px}
 .order-mini:last-child{border:0}
-
-/* BOTÕES */
 .btn{padding:10px 14px;border-radius:6px;font-size:11px;font-weight:bold}
 .btn-red{background:var(--red);color:white}
 .btn-red:hover{background:#b92330}
 .btn-yellow{background:var(--yellow);color:#222}
 .btn-light{background:#f1f1f1;color:#333}
 .btn-small{padding:7px 10px;font-size:10px}
-.status{display:inline-block;padding:5px 8px;border-radius:4px;font-size:10px;font-weight:bold;background:#fff3d9;color:#946400}
+.btn-dark{background:#222;color:#fff}
+.status{display:inline-block;padding:5px 8px;border-radius:4px;font-size:10px;font-weight:bold;background:#fff3d9;color:#946400;white-space:nowrap}
 .status.done{background:#e5f5ec;color:var(--green)}
 .status.cancel{background:#ffeded;color:#c33}
-
-/* TABELAS */
 .table-wrap{background:white;border:1px solid var(--line);border-radius:9px;overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:620px}
+table{width:100%;border-collapse:collapse;min-width:650px}
 th,td{text-align:left;padding:14px;border-bottom:1px solid var(--line);font-size:11px}
 th{background:#fafafa;color:#888;font-size:9px;text-transform:uppercase;letter-spacing:.6px}
 .product-cell{display:flex;align-items:center;gap:10px}
-.product-img{width:37px;height:37px;border-radius:6px;background:#f5f5f5;display:grid;place-items:center;font-size:18px}
-.actions{display:flex;gap:5px}
-
-/* FORMULÁRIOS */
+.product-img{width:37px;height:37px;border-radius:6px;background:#f5f5f5;display:grid;place-items:center;font-size:18px;overflow:hidden}
+.product-img img{width:100%;height:100%;object-fit:cover}
+.actions{display:flex;gap:5px;flex-wrap:wrap}
 .field{display:flex;flex-direction:column;gap:6px;margin-bottom:13px}
 .field label{font-size:11px;font-weight:bold}
-.field input,.field select{
- width:100%;padding:11px;border:1px solid #ddd;
- border-radius:6px;background:white;outline:none;font-size:12px
+.field input,.field select,.field textarea{
+ width:100%;padding:11px;border:1px solid #ddd;border-radius:6px;
+ background:white;outline:none;font-size:12px;color:#222
 }
-.field input:focus,.field select:focus{border-color:var(--red)}
+.field textarea{min-height:85px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--red)}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-
-/* FUNCIONAMENTO */
 .store-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:18px}
 .status-box{background:white;border:1px solid var(--line);border-radius:9px;padding:19px}
 .status-box h3{font-size:14px;margin-bottom:6px}
 .big-status{font-size:23px;font-weight:900;margin:17px 0 8px}
 .big-status.open{color:var(--green)}
 .big-status.closed{color:var(--red)}
-.switch-row{display:flex;justify-content:space-between;align-items:center;margin-top:15px}
-.switch{position:relative;width:43px;height:24px}
+.switch-row{display:flex;justify-content:space-between;align-items:center;margin-top:15px;gap:10px}
+.switch{position:relative;width:43px;height:24px;flex-shrink:0}
 .switch input{display:none}
 .slider{position:absolute;inset:0;background:#ccc;border-radius:20px;transition:.2s}
 .slider:before{content:"";position:absolute;width:16px;height:16px;left:4px;top:4px;background:white;border-radius:50%;transition:.2s}
@@ -137,15 +112,25 @@ th{background:#fafafa;color:#888;font-size:9px;text-transform:uppercase;letter-s
 .day-row input:disabled{background:#eee;color:#999}
 .day-head{font-size:9px;color:#888;font-weight:bold;text-transform:uppercase}
 .hours-table{margin-top:12px}
-
-/* MODAL */
 .modal-bg{display:none;position:fixed;inset:0;background:#0009;z-index:40;align-items:center;justify-content:center;padding:15px}
 .modal-bg.show{display:flex}
-.modal{background:white;width:100%;max-width:450px;border-radius:10px;padding:22px;max-height:90vh;overflow:auto}
+.modal{background:white;width:100%;max-width:480px;border-radius:10px;padding:22px;max-height:90vh;overflow:auto}
 .modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
 .close{width:30px;height:30px;background:#eee;border-radius:5px;font-size:18px}
-
-/* MOBILE */
+.notice{padding:12px;border-radius:7px;background:#fff5dc;color:#765500;font-size:11px;margin-bottom:15px;line-height:1.5}
+.empty{text-align:center;padding:30px;color:#999;font-size:12px}
+.login-screen{
+ position:fixed;inset:0;background:#151515;z-index:100;
+ display:flex;align-items:center;justify-content:center;padding:18px
+}
+.login-card{background:#fff;width:100%;max-width:390px;border-radius:12px;padding:28px}
+.login-logo{text-align:center;font-size:27px;font-weight:900;margin-bottom:7px}
+.login-logo span{color:var(--red)}
+.login-sub{text-align:center;color:#888;font-size:11px;margin-bottom:25px}
+.login-card h2{font-size:19px;margin-bottom:7px}
+.login-card .muted{margin-bottom:20px}
+.login-error{color:#c52c38;font-size:11px;margin:10px 0;line-height:1.4}
+.loading{text-align:center;padding:25px;color:#888;font-size:12px}
 @media(max-width:1000px){
  .stats{grid-template-columns:repeat(2,1fr)}
  .dashboard-grid{grid-template-columns:1fr}
@@ -162,36 +147,55 @@ th{background:#fafafa;color:#888;font-size:9px;text-transform:uppercase;letter-s
  .stats{gap:8px}
  .stat-card{padding:12px}
  .stat-card h2{font-size:20px}
- .stat-card small{font-size:10px}
  .store-grid{grid-template-columns:1fr}
  .form-grid{grid-template-columns:1fr}
  .day-row{grid-template-columns:1fr 1fr 1fr 48px;gap:5px;font-size:9px}
  .day-row input[type=time]{font-size:9px;padding:7px 2px}
  .panel{padding:14px}
+ .top-actions .btn{padding:8px;font-size:9px}
 }
 </style>
 </head>
-
 <body>
-<div class="layout">
 
+<!-- LOGIN -->
+<div class="login-screen" id="loginScreen">
+ <div class="login-card">
+  <div class="login-logo">DZ<span>19</span> OFICIAL</div>
+  <p class="login-sub">PAINEL ADMINISTRATIVO</p>
+  <h2>Entrar no painel</h2>
+  <p class="muted">Acesse com seu usuário administrador.</p>
+  <form id="loginForm">
+   <div class="field">
+    <label>E-mail</label>
+    <input id="loginEmail" type="email" placeholder="Seu e-mail" required autocomplete="username">
+   </div>
+   <div class="field">
+    <label>Senha</label>
+    <input id="loginPassword" type="password" placeholder="Sua senha" required autocomplete="current-password">
+   </div>
+   <p class="login-error" id="loginError"></p>
+   <button class="btn btn-red" id="loginButton" type="submit" style="width:100%;padding:13px">ENTRAR</button>
+  </form>
+ </div>
+</div>
+
+<div class="layout" id="adminLayout" style="display:none">
 <aside class="sidebar" id="sidebar">
  <div class="logo">DZ<span>19</span> OFICIAL<small>PAINEL ADMINISTRATIVO</small></div>
-
  <div class="menu-label">GERENCIAMENTO</div>
  <button class="nav-btn active" onclick="mostrarPagina('dashboard',this)"><span class="nav-icon">▦</span> Visão geral</button>
  <button class="nav-btn" onclick="mostrarPagina('pedidos',this)"><span class="nav-icon">🛍</span> Pedidos</button>
  <button class="nav-btn" onclick="mostrarPagina('produtos',this)"><span class="nav-icon">🍔</span> Produtos</button>
-
  <div class="menu-label">LOJA</div>
  <button class="nav-btn" onclick="mostrarPagina('funcionamento',this)"><span class="nav-icon">◷</span> Funcionamento</button>
  <button class="nav-btn" onclick="mostrarPagina('configuracoes',this)"><span class="nav-icon">⚙</span> Configurações</button>
-
  <div class="sidebar-bottom">
   <div class="profile">
    <div class="avatar">DZ</div>
-   <div><strong>Administrador</strong><small>Gestão da loja</small></div>
+   <div><strong id="adminEmail">Administrador</strong><small>Gestão da loja</small></div>
   </div>
+  <button class="nav-btn" onclick="sair()" style="margin-top:12px;color:#ff8b8b">↪ Sair da conta</button>
  </div>
 </aside>
 
@@ -199,44 +203,35 @@ th{background:#fafafa;color:#888;font-size:9px;text-transform:uppercase;letter-s
 <header class="topbar">
  <div style="display:flex;align-items:center;gap:10px">
   <button class="mobile-menu" onclick="document.getElementById('sidebar').classList.toggle('show')">☰</button>
-  <div>
-   <h1 id="pageTitle">Visão geral</h1>
-   <p>Gerencie sua loja em um só lugar.</p>
-  </div>
+  <div><h1 id="pageTitle">Visão geral</h1><p>Gerencie sua loja em um só lugar.</p></div>
  </div>
- <div class="top-actions"><div class="store-pill" id="topStoreStatus">● LOJA ABERTA</div></div>
+ <div class="top-actions">
+  <div class="store-pill" id="topStoreStatus">● CARREGANDO</div>
+  <button class="btn btn-light" onclick="atualizarTudo()">↻ Atualizar</button>
+ </div>
 </header>
 
-<!-- DASHBOARD -->
 <section class="page active" id="dashboard">
  <div class="stats">
-  <div class="stat-card"><div class="stat-top"><small>Pedidos hoje</small><span class="stat-icon">🛍</span></div><h2>12</h2><span class="change">Dados demonstrativos</span></div>
-  <div class="stat-card"><div class="stat-top"><small>Vendas hoje</small><span class="stat-icon">💰</span></div><h2>R$ 486</h2><span class="change">Dados demonstrativos</span></div>
-  <div class="stat-card"><div class="stat-top"><small>Produtos</small><span class="stat-icon">🍔</span></div><h2 id="totalProdutos">9</h2><span class="change">Itens no catálogo</span></div>
-  <div class="stat-card"><div class="stat-top"><small>Ticket médio</small><span class="stat-icon">📊</span></div><h2>R$ 40,50</h2><span class="change">Dados demonstrativos</span></div>
+  <div class="stat-card"><div class="stat-top"><small>Pedidos hoje</small><span class="stat-icon">🛍</span></div><h2 id="statPedidos">0</h2><span class="change">Pedidos registrados hoje</span></div>
+  <div class="stat-card"><div class="stat-top"><small>Vendas hoje</small><span class="stat-icon">💰</span></div><h2 id="statVendas">R$ 0,00</h2><span class="change">Total dos pedidos não cancelados</span></div>
+  <div class="stat-card"><div class="stat-top"><small>Produtos ativos</small><span class="stat-icon">🍔</span></div><h2 id="totalProdutos">0</h2><span class="change">Itens disponíveis no catálogo</span></div>
+  <div class="stat-card"><div class="stat-top"><small>Pedidos pendentes</small><span class="stat-icon">⏳</span></div><h2 id="statPendentes">0</h2><span class="change">Aguardando conclusão</span></div>
  </div>
-
  <div class="dashboard-grid">
   <div class="panel">
-   <div class="panel-head"><div><h3>Resumo de vendas</h3><p class="muted">Movimento semanal ilustrativo</p></div></div>
-   <div class="chart">
-    <div class="bar-wrap"><div class="bar" style="height:38%"></div><small>SEG</small></div>
-    <div class="bar-wrap"><div class="bar" style="height:60%"></div><small>TER</small></div>
-    <div class="bar-wrap"><div class="bar" style="height:48%"></div><small>QUA</small></div>
-    <div class="bar-wrap"><div class="bar" style="height:78%"></div><small>QUI</small></div>
-    <div class="bar-wrap"><div class="bar" style="height:55%"></div><small>SEX</small></div>
-    <div class="bar-wrap"><div class="bar highlight" style="height:95%"></div><small>SÁB</small></div>
-    <div class="bar-wrap"><div class="bar" style="height:30%"></div><small>DOM</small></div>
+   <div class="panel-head"><div><h3>Resumo da loja</h3><p class="muted">Informações atualizadas do banco de dados</p></div></div>
+   <div style="padding:15px 0">
+    <p class="muted">Nome da loja</p><h3 id="dashNome" style="margin:7px 0 18px">DZ19 OFICIAL</h3>
+    <p class="muted">Produtos cadastrados</p><h3 id="dashProdutos" style="margin:7px 0 18px">0</h3>
+    <p class="muted">Situação de funcionamento</p><h3 id="dashFuncionamento" style="margin-top:7px">Carregando...</h3>
    </div>
   </div>
   <div class="panel">
-   <div class="panel-head"><div><h3>Pedidos recentes</h3><p class="muted">Exemplos de pedidos</p></div><button class="btn btn-light btn-small" onclick="mostrarPagina('pedidos')">Ver todos</button></div>
-   <div class="order-mini"><div><strong>#DZ19001</strong><br><small class="muted">Cliente exemplo</small></div><span class="status">Preparando</span></div>
-   <div class="order-mini"><div><strong>#DZ19002</strong><br><small class="muted">Cliente exemplo</small></div><span class="status done">Concluído</span></div>
-   <div class="order-mini"><div><strong>#DZ19003</strong><br><small class="muted">Cliente exemplo</small></div><span class="status">Recebido</span></div>
+   <div class="panel-head"><div><h3>Pedidos recentes</h3><p class="muted">Últimos pedidos recebidos</p></div><button class="btn btn-light btn-small" onclick="mostrarPagina('pedidos')">Ver todos</button></div>
+   <div id="pedidosRecentes"><div class="empty">Carregando pedidos...</div></div>
   </div>
  </div>
-
  <div class="panel" style="margin-top:14px">
   <div class="panel-head"><div><h3>Acesso rápido</h3><p class="muted">Atalhos de gerenciamento</p></div></div>
   <div style="display:flex;gap:9px;flex-wrap:wrap">
@@ -247,22 +242,16 @@ th{background:#fafafa;color:#888;font-size:9px;text-transform:uppercase;letter-s
  </div>
 </section>
 
-<!-- PEDIDOS -->
 <section class="page" id="pedidos">
  <div style="margin-bottom:16px"><h3 class="section-title">Pedidos</h3><p class="muted">Acompanhe e atualize os pedidos recebidos.</p></div>
  <div class="table-wrap">
   <table>
    <thead><tr><th>Pedido</th><th>Cliente</th><th>Valor</th><th>Tipo</th><th>Status</th><th>Ação</th></tr></thead>
-   <tbody id="listaPedidos">
-    <tr><td><strong>#DZ19001</strong></td><td>Cliente exemplo 1</td><td>R$ 45,00</td><td>Entrega</td><td><span class="status">Preparando</span></td><td><button class="btn btn-light btn-small" onclick="avancarPedido(this)">Avançar</button></td></tr>
-    <tr><td><strong>#DZ19002</strong></td><td>Cliente exemplo 2</td><td>R$ 29,00</td><td>Retirada</td><td><span class="status done">Concluído</span></td><td>—</td></tr>
-    <tr><td><strong>#DZ19003</strong></td><td>Cliente exemplo 3</td><td>R$ 62,00</td><td>Entrega</td><td><span class="status">Recebido</span></td><td><button class="btn btn-light btn-small" onclick="avancarPedido(this)">Avançar</button></td></tr>
-   </tbody>
+   <tbody id="listaPedidos"><tr><td colspan="6" class="empty">Carregando...</td></tr></tbody>
   </table>
  </div>
 </section>
 
-<!-- PRODUTOS -->
 <section class="page" id="produtos">
  <div class="panel-head">
   <div><h3 class="section-title">Produtos</h3><p class="muted">Gerencie os itens do cardápio.</p></div>
@@ -271,41 +260,32 @@ th{background:#fafafa;color:#888;font-size:9px;text-transform:uppercase;letter-s
  <div class="table-wrap">
   <table>
    <thead><tr><th>Produto</th><th>Categoria</th><th>Preço</th><th>Status</th><th>Ações</th></tr></thead>
-   <tbody id="listaProdutos">
-    <tr><td><div class="product-cell"><div class="product-img">🍔</div><strong>Hambúrguer Tradicional</strong></div></td><td>Hambúrgueres</td><td>R$ 17,00</td><td><span class="status done">Ativo</span></td><td><button class="btn btn-light btn-small" onclick="editarProduto(this)">Editar</button> <button class="btn btn-light btn-small" onclick="excluirProduto(this)">Excluir</button></td></tr>
-    <tr><td><div class="product-cell"><div class="product-img">🥓</div><strong>Smash Bacon</strong></div></td><td>Hambúrgueres</td><td>R$ 18,00</td><td><span class="status done">Ativo</span></td><td><button class="btn btn-light btn-small" onclick="editarProduto(this)">Editar</button> <button class="btn btn-light btn-small" onclick="excluirProduto(this)">Excluir</button></td></tr>
-    <tr><td><div class="product-cell"><div class="product-img">🍟</div><strong>Combo DZ19</strong></div></td><td>Combos</td><td>R$ 29,00</td><td><span class="status done">Ativo</span></td><td><button class="btn btn-light btn-small" onclick="editarProduto(this)">Editar</button> <button class="btn btn-light btn-small" onclick="excluirProduto(this)">Excluir</button></td></tr>
-    <tr><td><div class="product-cell"><div class="product-img">🧀</div><strong>Doritos Burguer</strong></div></td><td>Hambúrgueres</td><td>R$ 18,00</td><td><span class="status done">Ativo</span></td><td><button class="btn btn-light btn-small" onclick="editarProduto(this)">Editar</button> <button class="btn btn-light btn-small" onclick="excluirProduto(this)">Excluir</button></td></tr>
-   </tbody>
+   <tbody id="listaProdutos"><tr><td colspan="5" class="empty">Carregando...</td></tr></tbody>
   </table>
  </div>
 </section>
 
-<!-- FUNCIONAMENTO -->
 <section class="page" id="funcionamento">
  <h3 class="section-title">Funcionamento da loja</h3>
  <p class="muted">Defina quando sua loja estará aberta para receber pedidos.</p>
-
  <div class="store-grid">
   <div class="status-box">
    <h3>Status da loja</h3><p class="muted">Controle manual de abertura.</p>
-   <div class="big-status open" id="bigStoreStatus">LOJA ABERTA</div>
+   <div class="big-status open" id="bigStoreStatus">CARREGANDO</div>
    <div class="switch-row">
     <span><strong style="font-size:12px">Loja aberta</strong><br><small class="muted">Ativar ou fechar a loja</small></span>
-    <label class="switch"><input type="checkbox" id="storeSwitch" checked onchange="alternarLoja()"><span class="slider"></span></label>
+    <label class="switch"><input type="checkbox" id="storeSwitch" onchange="alternarLoja()"><span class="slider"></span></label>
    </div>
   </div>
-
   <div class="status-box">
-   <h3>Horário automático</h3><p class="muted">Usar a programação semanal para abrir e fechar.</p>
+   <h3>Horário automático</h3><p class="muted">Salvar a programação semanal da loja.</p>
    <div class="switch-row">
-    <span><strong style="font-size:12px">Automatizar funcionamento</strong><br><small class="muted">Recurso a conectar ao banco</small></span>
-    <label class="switch"><input type="checkbox" id="autoSwitch"><span class="slider"></span></label>
+    <span><strong style="font-size:12px">Automatizar funcionamento</strong><br><small class="muted">Configuração salva no banco</small></span>
+    <label class="switch"><input type="checkbox" id="autoSwitch" onchange="salvarAutomacao()"><span class="slider"></span></label>
    </div>
-   <p class="muted" style="margin-top:18px">A automação real será ativada após a integração.</p>
+   <p class="muted" style="margin-top:18px">A execução automática mesmo com o painel fechado será configurada em uma etapa própria no servidor.</p>
   </div>
  </div>
-
  <div class="panel hours-panel">
   <div class="panel-head">
    <div><h3>Horários semanais</h3><p class="muted">Configure cada dia separadamente.</p></div>
@@ -313,36 +293,26 @@ th{background:#fafafa;color:#888;font-size:9px;text-transform:uppercase;letter-s
   </div>
   <div class="hours-table">
    <div class="day-row day-head"><span>Dia</span><span>Abertura</span><span>Fechamento</span><span>Fechado</span></div>
-   <div id="horarios">
-    <div class="day-row"><strong>Segunda</strong><input type="time" value="18:00"><input type="time" value="23:00"><input type="checkbox"></div>
-    <div class="day-row"><strong>Terça</strong><input type="time" value="18:00"><input type="time" value="23:00"><input type="checkbox"></div>
-    <div class="day-row"><strong>Quarta</strong><input type="time" value="18:00"><input type="time" value="23:00"><input type="checkbox"></div>
-    <div class="day-row"><strong>Quinta</strong><input type="time" value="18:00"><input type="time" value="23:00"><input type="checkbox"></div>
-    <div class="day-row"><strong>Sexta</strong><input type="time" value="18:00"><input type="time" value="02:00"><input type="checkbox"></div>
-    <div class="day-row"><strong>Sábado</strong><input type="time" value="18:00"><input type="time" value="02:00"><input type="checkbox"></div>
-    <div class="day-row"><strong>Domingo</strong><input type="time" value="18:00" disabled><input type="time" value="23:00" disabled><input type="checkbox" checked onchange="toggleDia(this)"></div>
-   </div>
+   <div id="horarios"></div>
   </div>
  </div>
-
  <div class="panel" style="margin-top:14px">
   <h3>Mensagem de loja fechada</h3>
   <p class="muted" style="margin:6px 0 14px">Mensagem que será exibida aos clientes no cardápio.</p>
-  <div class="field"><input id="mensagemFechada" value="Estamos fechados no momento. Confira nossos horários e volte em breve!"></div>
-  <button class="btn btn-yellow" onclick="alert('Mensagem salva nesta demonstração.')">Salvar mensagem</button>
+  <div class="field"><textarea id="mensagemFechada"></textarea></div>
+  <button class="btn btn-yellow" onclick="salvarMensagem()">Salvar mensagem</button>
  </div>
 </section>
 
-<!-- CONFIGURAÇÕES -->
 <section class="page" id="configuracoes">
  <h3 class="section-title">Configurações</h3>
  <p class="muted" style="margin:6px 0 17px">Informações básicas da loja.</p>
  <div class="panel">
-  <div class="field"><label>Nome da loja</label><input value="DZ19 OFICIAL"></div>
-  <div class="field"><label>WhatsApp</label><input placeholder="Ex.: 5598999999999"></div>
-  <div class="field"><label>Endereço</label><input placeholder="Endereço do estabelecimento"></div>
-  <div class="field"><label>Instagram</label><input value="@dz19oficial"></div>
-  <button class="btn btn-red" onclick="alert('Configurações demonstrativas. A integração será feita depois.')">Salvar alterações</button>
+  <div class="field"><label>Nome da loja</label><input id="configNome" value="DZ19 OFICIAL"></div>
+  <div class="field"><label>WhatsApp</label><input id="configWhatsapp" placeholder="Ex.: 5598999999999"></div>
+  <div class="field"><label>Endereço</label><input id="configEndereco" placeholder="Endereço do estabelecimento"></div>
+  <div class="field"><label>Instagram</label><input id="configInstagram" placeholder="@seuinstagram"></div>
+  <button class="btn btn-red" onclick="salvarConfiguracoes()">Salvar alterações</button>
  </div>
 </section>
 
@@ -350,117 +320,495 @@ th{background:#fafafa;color:#888;font-size:9px;text-transform:uppercase;letter-s
 </main>
 </div>
 
-<!-- MODAL -->
+<!-- MODAL PRODUTO -->
 <div class="modal-bg" id="modalProduto">
  <div class="modal">
   <div class="modal-head"><h3 id="modalProdutoTitulo">Adicionar produto</h3><button class="close" onclick="fecharModal()">×</button></div>
+  <input type="hidden" id="produtoId">
   <div class="field"><label>Nome do produto</label><input id="produtoNome" placeholder="Ex.: Hambúrguer especial"></div>
+  <div class="field"><label>Descrição</label><textarea id="produtoDescricao" placeholder="Descreva o produto"></textarea></div>
   <div class="form-grid">
-   <div class="field"><label>Preço (R$)</label><input id="produtoPreco" type="number" step="0.01" placeholder="17.00"></div>
-   <div class="field"><label>Categoria</label><select id="produtoCategoria"><option>Hambúrgueres</option><option>Turnados</option><option>Kids</option><option>Combos</option><option>Promoções</option></select></div>
+   <div class="field"><label>Preço (R$)</label><input id="produtoPreco" type="number" min="0.01" step="0.01" placeholder="17.00"></div>
+   <div class="field"><label>Categoria</label><input id="produtoCategoria" list="categorias" placeholder="Ex.: Hambúrgueres"><datalist id="categorias"><option value="Hambúrgueres"><option value="Combos"><option value="Acompanhamentos"><option value="Bebidas"><option value="Kids"><option value="Promoções"></datalist></div>
   </div>
-  <div class="field"><label>Emoji provisório</label><input id="produtoEmoji" value="🍔" maxlength="4"></div>
+  <div class="field"><label>Emoji</label><input id="produtoEmoji" value="🍔" maxlength="8"></div>
+  <div class="field"><label>URL da imagem (opcional)</label><input id="produtoImagem" type="url" placeholder="https://..."></div>
+  <div class="switch-row" style="margin:5px 0 15px">
+   <strong style="font-size:12px">Produto ativo no cardápio</strong>
+   <label class="switch"><input type="checkbox" id="produtoAtivo" checked><span class="slider"></span></label>
+  </div>
+  <div class="switch-row" style="margin:5px 0 15px">
+   <strong style="font-size:12px">Produto em destaque</strong>
+   <label class="switch"><input type="checkbox" id="produtoDestaque"><span class="slider"></span></label>
+  </div>
   <button class="btn btn-red" style="width:100%" onclick="salvarProduto()">Salvar produto</button>
  </div>
 </div>
 
 <script>
-function mostrarPagina(id,botao){
- document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
- document.getElementById(id).classList.add('active');
- document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
- if(botao)botao.classList.add('active');
- else document.querySelectorAll('.nav-btn').forEach(b=>{
-  if(b.getAttribute('onclick')?.includes("'"+id+"'"))b.classList.add('active');
- });
- const nomes={dashboard:'Visão geral',pedidos:'Pedidos',produtos:'Produtos',funcionamento:'Funcionamento',configuracoes:'Configurações'};
- document.getElementById('pageTitle').textContent=nomes[id];
- document.getElementById('sidebar').classList.remove('show');
+/* CONFIGURAÇÃO SUPABASE */
+const SUPABASE_URL = "https://epvcboufdonxrbfedeae.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_SpwzdH-aYzpbXjB8lgTG6g_Ot42fXzU";
+const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+
+let produtos = [];
+let pedidos = [];
+let configuracao = null;
+let horarios = [];
+let usuarioAtual = null;
+
+const dias = ["Domingo","Segunda","Terça","Quarta","Quinta","Sexta","Sábado"];
+const statusNomes = {
+ received:"Recebido",
+ preparing:"Preparando",
+ out_for_delivery:"Saiu para entrega",
+ completed:"Concluído",
+ cancelled:"Cancelado"
+};
+
+function dinheiro(valor){
+ return Number(valor || 0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+}
+function escapar(valor){
+ return String(valor ?? "").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+ }[c]));
+}
+function dataHoje(){
+ const d=new Date();
+ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+}
+function mensagemErro(erro){
+ console.error(erro);
+ alert(erro?.message || "Não foi possível concluir a operação.");
 }
 
-function alternarLoja(){
- const aberta=document.getElementById('storeSwitch').checked;
- document.getElementById('bigStoreStatus').textContent=aberta?'LOJA ABERTA':'LOJA FECHADA';
- document.getElementById('bigStoreStatus').className='big-status '+(aberta?'open':'closed');
- const topo=document.getElementById('topStoreStatus');
- topo.textContent=aberta?'● LOJA ABERTA':'● LOJA FECHADA';
- topo.style.background=aberta?'#e6f5ed':'#ffeded';
- topo.style.color=aberta?'#188653':'#c52c38';
-}
-
-function toggleDia(check){
- const linha=check.closest('.day-row');
- linha.querySelectorAll('input[type=time]').forEach(c=>c.disabled=check.checked);
-}
-
-function salvarHorarios(){
- const dados=[...document.querySelectorAll('#horarios .day-row')].map(l=>{
-  const c=l.querySelectorAll('input');
-  return {dia:l.querySelector('strong').textContent,abertura:c[0].value,fechamento:c[1].value,fechado:c[2].checked};
- });
- localStorage.setItem('dz19_horarios_demo',JSON.stringify(dados));
- alert('Horários guardados neste navegador. A sincronização com o cardápio será feita na integração.');
-}
-
-function abrirModalProduto(){
- document.getElementById('produtoNome').value='';
- document.getElementById('produtoPreco').value='';
- document.getElementById('produtoEmoji').value='🍔';
- document.getElementById('modalProduto').classList.add('show');
-}
-function fecharModal(){document.getElementById('modalProduto').classList.remove('show')}
-
-function salvarProduto(){
- const nome=document.getElementById('produtoNome').value.trim();
- const preco=parseFloat(document.getElementById('produtoPreco').value);
- const categoria=document.getElementById('produtoCategoria').value;
- const emoji=document.getElementById('produtoEmoji').value||'🍔';
- if(!nome||!preco||preco<=0){alert('Informe nome e preço válido.');return}
- const tr=document.createElement('tr');
- const td1=document.createElement('td');
- const div=document.createElement('div');div.className='product-cell';
- const img=document.createElement('div');img.className='product-img';img.textContent=emoji;
- const strong=document.createElement('strong');strong.textContent=nome;
- div.append(img,strong);td1.append(div);
- const td2=document.createElement('td');td2.textContent=categoria;
- const td3=document.createElement('td');td3.textContent='R$ '+preco.toFixed(2).replace('.',',');
- const td4=document.createElement('td');const badge=document.createElement('span');badge.className='status done';badge.textContent='Ativo';td4.append(badge);
- const td5=document.createElement('td');td5.innerHTML='<button class="btn btn-light btn-small" onclick="editarProduto(this)">Editar</button> <button class="btn btn-light btn-small" onclick="excluirProduto(this)">Excluir</button>';
- tr.append(td1,td2,td3,td4,td5);
- document.getElementById('listaProdutos').append(tr);
- atualizarTotalProdutos();fecharModal();
- alert('Produto adicionado nesta demonstração.');
-}
-
-function atualizarTotalProdutos(){document.getElementById('totalProdutos').textContent=document.querySelectorAll('#listaProdutos tr').length}
-function excluirProduto(botao){
- if(confirm('Deseja excluir este produto?')){botao.closest('tr').remove();atualizarTotalProdutos()}
-}
-function editarProduto(botao){
- const tr=botao.closest('tr');
- const nome=prompt('Nome do produto:',tr.querySelector('strong').textContent);
- if(nome===null)return;
- const precoAtual=tr.children[2].textContent.replace('R$','').trim().replace(',','.');
- const preco=prompt('Preço do produto:',precoAtual);
- if(preco===null)return;
- const valor=parseFloat(preco);
- if(!nome.trim()||!valor||valor<=0){alert('Dados inválidos.');return}
- tr.querySelector('strong').textContent=nome.trim();
- tr.children[2].textContent='R$ '+valor.toFixed(2).replace('.',',');
-}
-function avancarPedido(botao){
- const status=botao.closest('tr').querySelector('.status');
- const etapas=['Recebido','Preparando','Saiu para entrega','Concluído'];
- let i=etapas.indexOf(status.textContent);
- i=Math.min(i+1,3);
- status.textContent=etapas[i];
- status.className='status '+(i===3?'done':'');
- if(i===3)botao.remove();
-}
-document.getElementById('modalProduto').addEventListener('click',e=>{
- if(e.target.id==='modalProduto')fecharModal();
+/* AUTENTICAÇÃO */
+document.getElementById("loginForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const email=document.getElementById("loginEmail").value.trim();
+ const password=document.getElementById("loginPassword").value;
+ const botao=document.getElementById("loginButton");
+ const erro=document.getElementById("loginError");
+ botao.disabled=true;botao.textContent="ENTRANDO...";erro.textContent="";
+ try{
+  const {error}=await db.auth.signInWithPassword({email,password});
+  if(error)throw error;
+  await verificarAcesso();
+ }catch(err){
+  erro.textContent=err.message || "Não foi possível entrar.";
+  await db.auth.signOut();
+ }finally{
+  botao.disabled=false;botao.textContent="ENTRAR";
+ }
 });
-atualizarTotalProdutos();
+
+async function verificarAcesso(){
+ const {data:{session},error}=await db.auth.getSession();
+ if(error)throw error;
+ if(!session){
+  mostrarLogin();
+  return;
+ }
+ const {data,error:adminError}=await db
+  .from("admin_users").select("user_id")
+  .eq("user_id",session.user.id).maybeSingle();
+
+ if(adminError)throw adminError;
+ if(!data){
+  await db.auth.signOut();
+  mostrarLogin();
+  document.getElementById("loginError").textContent="Este usuário não tem permissão de administrador.";
+  return;
+ }
+ usuarioAtual=session.user;
+ document.getElementById("adminEmail").textContent=session.user.email || "Administrador";
+ document.getElementById("loginScreen").style.display="none";
+ document.getElementById("adminLayout").style.display="block";
+ await atualizarTudo();
+}
+
+function mostrarLogin(){
+ document.getElementById("loginScreen").style.display="flex";
+ document.getElementById("adminLayout").style.display="none";
+}
+async function sair(){
+ if(!confirm("Deseja sair do painel?"))return;
+ await db.auth.signOut();
+ usuarioAtual=null;
+ mostrarLogin();
+}
+
+/* NAVEGAÇÃO */
+function mostrarPagina(id,botao){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ document.querySelectorAll(".nav-btn").forEach(b=>b.classList.remove("active"));
+ if(botao)botao.classList.add("active");
+ else document.querySelectorAll(".nav-btn").forEach(b=>{
+  if(b.getAttribute("onclick")?.includes("'"+id+"'"))b.classList.add("active");
+ });
+ const nomes={dashboard:"Visão geral",pedidos:"Pedidos",produtos:"Produtos",funcionamento:"Funcionamento",configuracoes:"Configurações"};
+ document.getElementById("pageTitle").textContent=nomes[id];
+ document.getElementById("sidebar").classList.remove("show");
+}
+
+/* CARREGAMENTO GERAL */
+async function atualizarTudo(){
+ try{
+  await Promise.all([
+   carregarProdutos(),
+   carregarPedidos(),
+   carregarConfiguracoes(),
+   carregarHorarios()
+  ]);
+  atualizarDashboard();
+ }catch(err){mensagemErro(err);}
+}
+
+/* PRODUTOS */
+async function carregarProdutos(){
+ const {data,error}=await db.from("products").select("*").order("sort_order",{ascending:true}).order("name");
+ if(error)throw error;
+ produtos=data||[];
+ renderizarProdutos();
+}
+function renderizarProdutos(){
+ const tbody=document.getElementById("listaProdutos");
+ if(!produtos.length){
+  tbody.innerHTML='<tr><td colspan="5" class="empty">Nenhum produto cadastrado.</td></tr>';
+ }else{
+  tbody.innerHTML=produtos.map(p=>{
+   const imagem=p.image_url
+    ?`<img src="${escapar(p.image_url)}" alt="">`
+    :escapar(p.emoji||"🍔");
+   return `<tr>
+    <td><div class="product-cell"><div class="product-img">${imagem}</div><strong>${escapar(p.name)}</strong></div></td>
+    <td>${escapar(p.category||"Sem categoria")}</td>
+    <td>${dinheiro(p.price)}</td>
+    <td><span class="status ${p.active?"done":"cancel"}">${p.active?"Ativo":"Inativo"}</span></td>
+    <td><div class="actions">
+     <button class="btn btn-light btn-small" onclick="editarProduto('${p.id}')">Editar</button>
+     <button class="btn btn-light btn-small" onclick="excluirProduto('${p.id}')">Excluir</button>
+    </div></td>
+   </tr>`;
+  }).join("");
+ }
+ document.getElementById("totalProdutos").textContent=produtos.filter(p=>p.active).length;
+ document.getElementById("dashProdutos").textContent=produtos.length;
+}
+function abrirModalProduto(){
+ document.getElementById("modalProdutoTitulo").textContent="Adicionar produto";
+ document.getElementById("produtoId").value="";
+ document.getElementById("produtoNome").value="";
+ document.getElementById("produtoDescricao").value="";
+ document.getElementById("produtoPreco").value="";
+ document.getElementById("produtoCategoria").value="Hambúrgueres";
+ document.getElementById("produtoEmoji").value="🍔";
+ document.getElementById("produtoImagem").value="";
+ document.getElementById("produtoAtivo").checked=true;
+ document.getElementById("produtoDestaque").checked=false;
+ document.getElementById("modalProduto").classList.add("show");
+}
+function fecharModal(){
+ document.getElementById("modalProduto").classList.remove("show");
+}
+function editarProduto(id){
+ const p=produtos.find(x=>x.id===id);
+ if(!p)return;
+ document.getElementById("modalProdutoTitulo").textContent="Editar produto";
+ document.getElementById("produtoId").value=p.id;
+ document.getElementById("produtoNome").value=p.name||"";
+ document.getElementById("produtoDescricao").value=p.description||"";
+ document.getElementById("produtoPreco").value=p.price||"";
+ document.getElementById("produtoCategoria").value=p.category||"";
+ document.getElementById("produtoEmoji").value=p.emoji||"🍔";
+ document.getElementById("produtoImagem").value=p.image_url||"";
+ document.getElementById("produtoAtivo").checked=!!p.active;
+ document.getElementById("produtoDestaque").checked=!!p.featured;
+ document.getElementById("modalProduto").classList.add("show");
+}
+async function salvarProduto(){
+ const id=document.getElementById("produtoId").value;
+ const nome=document.getElementById("produtoNome").value.trim();
+ const preco=Number(document.getElementById("produtoPreco").value);
+ const categoria=document.getElementById("produtoCategoria").value.trim();
+ if(!nome||!Number.isFinite(preco)||preco<=0||!categoria){
+  alert("Informe nome, categoria e preço válido.");
+  return;
+ }
+ const registro={
+  name:nome,
+  description:document.getElementById("produtoDescricao").value.trim(),
+  price:preco,
+  category:categoria,
+  emoji:document.getElementById("produtoEmoji").value.trim()||"🍔",
+  image_url:document.getElementById("produtoImagem").value.trim()||null,
+  active:document.getElementById("produtoAtivo").checked,
+  featured:document.getElementById("produtoDestaque").checked
+ };
+ try{
+  let resposta;
+  if(id){
+   resposta=await db.from("products").update(registro).eq("id",id);
+  }else{
+   resposta=await db.from("products").insert(registro);
+  }
+  if(resposta.error)throw resposta.error;
+  fecharModal();
+  await carregarProdutos();
+  atualizarDashboard();
+  alert(id?"Produto atualizado com sucesso!":"Produto cadastrado com sucesso!");
+ }catch(err){mensagemErro(err);}
+}
+async function excluirProduto(id){
+ if(!confirm("Deseja excluir este produto do cardápio?"))return;
+ try{
+  const {error}=await db.from("products").delete().eq("id",id);
+  if(error)throw error;
+  await carregarProdutos();
+  atualizarDashboard();
+  alert("Produto excluído.");
+ }catch(err){mensagemErro(err);}
+}
+
+/* PEDIDOS */
+async function carregarPedidos(){
+ const {data,error}=await db.from("orders").select("*").order("created_at",{ascending:false}).limit(200);
+ if(error)throw error;
+ pedidos=data||[];
+ renderizarPedidos();
+}
+function nomeStatus(status){return statusNomes[status]||status||"Recebido";}
+function classeStatus(status){
+ if(status==="completed")return "status done";
+ if(status==="cancelled")return "status cancel";
+ return "status";
+}
+function renderizarPedidos(){
+ const tbody=document.getElementById("listaPedidos");
+ if(!pedidos.length){
+  tbody.innerHTML='<tr><td colspan="6" class="empty">Ainda não existem pedidos.</td></tr>';
+ }else{
+  tbody.innerHTML=pedidos.map(p=>{
+   const tipo=p.order_type==="delivery"?"Entrega":"Retirada";
+   const codigo=p.order_code||String(p.id).slice(0,8);
+   const podeAvancar=!["completed","cancelled"].includes(p.status);
+   return `<tr>
+    <td><strong>#${escapar(codigo)}</strong><br><small class="muted">${new Date(p.created_at).toLocaleString("pt-BR")}</small></td>
+    <td>${escapar(p.customer_name||"Cliente")}</td>
+    <td>${dinheiro(p.total)}</td>
+    <td>${tipo}</td>
+    <td><span class="${classeStatus(p.status)}">${escapar(nomeStatus(p.status))}</span></td>
+    <td><div class="actions">
+     ${podeAvancar?`<button class="btn btn-light btn-small" onclick="avancarPedido('${p.id}')">Avançar</button>`:""}
+     <button class="btn btn-light btn-small" onclick="verPedido('${p.id}')">Detalhes</button>
+    </div></td>
+   </tr>`;
+  }).join("");
+ }
+ const recentes=pedidos.slice(0,4);
+ document.getElementById("pedidosRecentes").innerHTML=recentes.length?recentes.map(p=>`
+  <div class="order-mini">
+   <div><strong>#${escapar(p.order_code||String(p.id).slice(0,8))}</strong><br><small class="muted">${escapar(p.customer_name||"Cliente")}</small></div>
+   <span class="${classeStatus(p.status)}">${escapar(nomeStatus(p.status))}</span>
+  </div>`).join(""):'<div class="empty">Nenhum pedido recebido.</div>';
+}
+async function avancarPedido(id){
+ const p=pedidos.find(x=>x.id===id);
+ if(!p)return;
+ const etapas=["received","preparing","out_for_delivery","completed"];
+ const atual=etapas.indexOf(p.status);
+ if(atual<0||atual>=etapas.length-1)return;
+ const proximo=etapas[atual+1];
+ if(!confirm("Alterar o pedido para: "+nomeStatus(proximo)+"?"))return;
+ try{
+  const {error}=await db.from("orders").update({status:proximo}).eq("id",id);
+  if(error)throw error;
+  await carregarPedidos();
+  atualizarDashboard();
+ }catch(err){mensagemErro(err);}
+}
+async function verPedido(id){
+ const p=pedidos.find(x=>x.id===id);
+ if(!p)return;
+ try{
+  const {data,error}=await db.from("order_items").select("*").eq("order_id",id);
+  if(error)throw error;
+  const itens=(data||[]).map(i=>
+   `${i.quantity}x ${i.product_name} — ${dinheiro(i.unit_price)}`
+  ).join("\n");
+  alert(
+   "PEDIDO "+(p.order_code||String(p.id).slice(0,8))+
+   "\nCliente: "+(p.customer_name||"")+
+   "\nTelefone: "+(p.customer_phone||"")+
+   "\nTipo: "+(p.order_type==="delivery"?"Entrega":"Retirada")+
+   "\nEndereço: "+(p.address||"Não informado")+
+   "\nReferência: "+(p.reference||"Não informada")+
+   "\nObservações: "+(p.notes||"Nenhuma")+
+   "\n\nITENS:\n"+(itens||"Sem itens")+
+   "\n\nSubtotal: "+dinheiro(p.subtotal)+
+   "\nEntrega: "+dinheiro(p.delivery_fee)+
+   "\nTOTAL: "+dinheiro(p.total)
+  );
+ }catch(err){mensagemErro(err);}
+}
+
+/* CONFIGURAÇÕES DA LOJA */
+async function carregarConfiguracoes(){
+ const {data,error}=await db.from("store_settings").select("*").eq("id",1).maybeSingle();
+ if(error)throw error;
+ configuracao=data;
+ if(!data){
+  document.getElementById("dashNome").textContent="DZ19 OFICIAL";
+  return;
+ }
+ document.getElementById("configNome").value=data.store_name||"DZ19 OFICIAL";
+ document.getElementById("configWhatsapp").value=data.whatsapp||"";
+ document.getElementById("configEndereco").value=data.address||"";
+ document.getElementById("configInstagram").value=data.instagram||"";
+ document.getElementById("mensagemFechada").value=data.closed_message||"";
+ document.getElementById("storeSwitch").checked=!!data.is_open;
+ document.getElementById("autoSwitch").checked=!!data.automatic_schedule;
+ atualizarStatusLoja();
+ document.getElementById("dashNome").textContent=data.store_name||"DZ19 OFICIAL";
+}
+function atualizarStatusLoja(){
+ const aberta=!!configuracao?.is_open;
+ const texto=aberta?"LOJA ABERTA":"LOJA FECHADA";
+ document.getElementById("bigStoreStatus").textContent=texto;
+ document.getElementById("bigStoreStatus").className="big-status "+(aberta?"open":"closed");
+ const topo=document.getElementById("topStoreStatus");
+ topo.textContent=aberta?"● LOJA ABERTA":"● LOJA FECHADA";
+ topo.style.background=aberta?"#e6f5ed":"#ffeded";
+ topo.style.color=aberta?"#188653":"#c52c38";
+ document.getElementById("storeSwitch").checked=aberta;
+ document.getElementById("dashFuncionamento").textContent=texto;
+}
+async function alternarLoja(){
+ const valor=document.getElementById("storeSwitch").checked;
+ try{
+  const {error}=await db.from("store_settings").update({is_open:valor}).eq("id",1);
+  if(error)throw error;
+  if(!configuracao)configuracao={};
+  configuracao.is_open=valor;
+  atualizarStatusLoja();
+  alert(valor?"Loja aberta!":"Loja fechada!");
+ }catch(err){
+  document.getElementById("storeSwitch").checked=!valor;
+  mensagemErro(err);
+ }
+}
+async function salvarAutomacao(){
+ const valor=document.getElementById("autoSwitch").checked;
+ try{
+  const {error}=await db.from("store_settings").update({automatic_schedule:valor}).eq("id",1);
+  if(error)throw error;
+  if(!configuracao)configuracao={};
+  configuracao.automatic_schedule=valor;
+  alert("Configuração de horário automático salva.");
+ }catch(err){
+  document.getElementById("autoSwitch").checked=!valor;
+  mensagemErro(err);
+ }
+}
+async function salvarMensagem(){
+ const valor=document.getElementById("mensagemFechada").value.trim();
+ try{
+  const {error}=await db.from("store_settings").update({closed_message:valor}).eq("id",1);
+  if(error)throw error;
+  alert("Mensagem de loja fechada salva!");
+ }catch(err){mensagemErro(err);}
+}
+async function salvarConfiguracoes(){
+ const registro={
+  store_name:document.getElementById("configNome").value.trim(),
+  whatsapp:document.getElementById("configWhatsapp").value.trim(),
+  address:document.getElementById("configEndereco").value.trim(),
+  instagram:document.getElementById("configInstagram").value.trim()
+ };
+ if(!registro.store_name){alert("Informe o nome da loja.");return;}
+ try{
+  const {error}=await db.from("store_settings").update(registro).eq("id",1);
+  if(error)throw error;
+  await carregarConfiguracoes();
+  alert("Configurações salvas com sucesso!");
+ }catch(err){mensagemErro(err);}
+}
+
+/* HORÁRIOS */
+async function carregarHorarios(){
+ const {data,error}=await db.from("store_hours").select("*").order("day_of_week");
+ if(error)throw error;
+ horarios=data||[];
+ renderizarHorarios();
+}
+function renderizarHorarios(){
+ const container=document.getElementById("horarios");
+ container.innerHTML=dias.map((dia,index)=>{
+  const h=horarios.find(x=>Number(x.day_of_week)===index);
+  const abertura=h?.opening_time?.slice(0,5)||"18:00";
+  const fechamento=h?.closing_time?.slice(0,5)||"23:00";
+  const fechado=h?!!h.is_closed:true;
+  return `<div class="day-row" data-dia="${index}">
+   <strong>${dia}</strong>
+   <input type="time" class="hora-abre" value="${abertura}" ${fechado?"disabled":""}>
+   <input type="time" class="hora-fecha" value="${fechamento}" ${fechado?"disabled":""}>
+   <input type="checkbox" class="dia-fechado" ${fechado?"checked":""} onchange="toggleDia(this)">
+  </div>`;
+ }).join("");
+}
+function toggleDia(check){
+ const linha=check.closest(".day-row");
+ linha.querySelectorAll('input[type="time"]').forEach(c=>c.disabled=check.checked);
+}
+async function salvarHorarios(){
+ const linhas=[...document.querySelectorAll("#horarios .day-row")];
+ const registros=linhas.map(l=>{
+  const index=Number(l.dataset.dia);
+  const fechado=l.querySelector(".dia-fechado").checked;
+  return {
+   day_of_week:index,
+   opening_time:l.querySelector(".hora-abre").value||"18:00",
+   closing_time:l.querySelector(".hora-fecha").value||"23:00",
+   is_closed:fechado
+  };
+ });
+ try{
+  const {error}=await db.from("store_hours").upsert(registros,{onConflict:"day_of_week"});
+  if(error)throw error;
+  await carregarHorarios();
+  alert("Horários salvos no Supabase!");
+ }catch(err){mensagemErro(err);}
+}
+
+/* DASHBOARD */
+function atualizarDashboard(){
+ const hoje=dataHoje();
+ const pedidosHoje=pedidos.filter(p=>(p.created_at||"").slice(0,10)===hoje);
+ const vendas=pedidosHoje.filter(p=>p.status!=="cancelled").reduce((s,p)=>s+Number(p.total||0),0);
+ const pendentes=pedidos.filter(p=>!["completed","cancelled"].includes(p.status));
+ document.getElementById("statPedidos").textContent=pedidosHoje.length;
+ document.getElementById("statVendas").textContent=dinheiro(vendas);
+ document.getElementById("statPendentes").textContent=pendentes.length;
+ document.getElementById("totalProdutos").textContent=produtos.filter(p=>p.active).length;
+}
+
+/* INICIALIZAÇÃO */
+document.getElementById("modalProduto").addEventListener("click",e=>{
+ if(e.target.id==="modalProduto")fecharModal();
+});
+
+(async function iniciar(){
+ try{
+  await verificarAcesso();
+ }catch(err){
+  console.error(err);
+  mostrarLogin();
+  document.getElementById("loginError").textContent=
+   "Não foi possível verificar seu acesso. Confira a conexão e tente novamente.";
+ }
+})();
 </script>
 </body>
 </html>
