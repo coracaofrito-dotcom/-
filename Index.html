@@ -1,0 +1,288 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<title>DZ ÚLTIMO DIA</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#090909;
+ color:white;
+ font-family:Arial,sans-serif;
+ min-height:100vh;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ padding:20px;
+}
+.container{
+ width:100%;
+ max-width:440px;
+ text-align:center;
+}
+.logo{
+ color:#ff2929;
+ font-size:14px;
+ letter-spacing:5px;
+ font-weight:bold;
+}
+.skull{
+ font-size:75px;
+ margin:25px 0 10px;
+ filter:drop-shadow(0 0 20px #a00000);
+}
+h1{
+ font-size:35px;
+ margin:10px 0;
+ letter-spacing:2px;
+}
+h1 span{color:#ff2929}
+.subtitle{
+ color:#aaa;
+ font-size:14px;
+ line-height:1.6;
+ margin-bottom:28px;
+}
+.panel{
+ background:#151515;
+ border:1px solid #333;
+ border-radius:17px;
+ padding:22px;
+ box-shadow:0 0 35px #40000030;
+}
+label{
+ display:block;
+ text-align:left;
+ color:#ccc;
+ font-size:13px;
+ margin:12px 0 7px;
+}
+input{
+ width:100%;
+ padding:15px;
+ background:#080808;
+ border:1px solid #444;
+ border-radius:9px;
+ color:white;
+ font-size:16px;
+ outline:none;
+}
+input:focus{border-color:#ff2929}
+button{
+ width:100%;
+ padding:16px;
+ margin-top:20px;
+ background:#d71920;
+ border:0;
+ border-radius:9px;
+ color:white;
+ font-weight:bold;
+ font-size:15px;
+ cursor:pointer;
+ letter-spacing:1px;
+}
+button:active{transform:scale(.98)}
+.warning{
+ font-size:11px;
+ color:#777;
+ line-height:1.5;
+ margin-top:18px;
+}
+#loading,#result{display:none}
+.loader{
+ font-size:40px;
+ animation:pulse 1s infinite;
+ margin:20px;
+}
+@keyframes pulse{
+ 50%{transform:scale(1.2);opacity:.4}
+}
+.result-card{
+ background:linear-gradient(145deg,#250808,#111);
+ border:1px solid #a52222;
+ border-radius:16px;
+ padding:24px 18px;
+ margin-top:20px;
+}
+.result-card h2{
+ color:#ff3636;
+ font-size:24px;
+}
+.result-label{
+ color:#aaa;
+ font-size:12px;
+ letter-spacing:2px;
+ margin-top:22px;
+}
+.result-value{
+ font-size:24px;
+ font-weight:bold;
+ margin-top:8px;
+}
+.cause{
+ color:#ff7777;
+ font-size:19px;
+ line-height:1.5;
+ margin-top:10px;
+}
+.disclaimer{
+ font-size:11px;
+ color:#999;
+ line-height:1.5;
+ margin-top:20px;
+}
+.secondary{
+ background:#252525;
+ border:1px solid #444;
+}
+footer{
+ color:#555;
+ font-size:11px;
+ margin-top:30px;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+ <div class="logo">DZ PRODUCTIONS</div>
+ <div class="skull">💀</div>
+
+ <h1>DZ <span>ÚLTIMO DIA</span></h1>
+
+ <p class="subtitle">
+ Você tem coragem de descobrir o que o destino
+ preparou para você?
+ </p>
+
+ <div class="panel" id="form">
+  <label>Como você se chama?</label>
+  <input id="nome" placeholder="Digite seu nome">
+
+  <label>Quantos anos você tem?</label>
+  <input id="idade" type="number" min="1" max="120"
+  placeholder="Sua idade">
+
+  <button onclick="revelar()">REVELAR MEU DESTINO</button>
+
+  <div class="warning">
+   ⚠️ Este site é uma brincadeira de entretenimento.
+   Nenhum resultado representa uma previsão real.
+  </div>
+ </div>
+
+ <div id="loading">
+  <div class="loader">💀</div>
+  <h2>CONSULTANDO SEU DESTINO...</h2>
+  <p style="color:#999">O além está preparando sua resposta.</p>
+ </div>
+
+ <div id="result">
+  <div class="result-card">
+   <div style="font-size:45px">☠️</div>
+   <h2 id="titulo"></h2>
+
+   <div class="result-label">SEU ÚLTIMO DIA (FICTÍCIO)</div>
+   <div class="result-value" id="data"></div>
+
+   <div class="result-label">IDADE FINAL DA SIMULAÇÃO</div>
+   <div class="result-value" id="anos"></div>
+
+   <div class="result-label">CAUSA DO SEU FIM</div>
+   <div class="cause" id="causa"></div>
+
+   <div class="disclaimer">
+    😂 RESULTADO TOTALMENTE ALEATÓRIO E FICTÍCIO.
+    O DZ ÚLTIMO DIA não prevê mortes nem acontecimentos reais.
+   </div>
+  </div>
+
+  <button onclick="compartilhar()">COMPARTILHAR RESULTADO</button>
+  <button class="secondary" onclick="novamente()">TESTAR NOVAMENTE</button>
+ </div>
+
+ <footer>© 2026 DZ ÚLTIMO DIA · Apenas uma brincadeira</footer>
+</div>
+
+<script>
+const causas = [
+ "Vai morrer de tanto rir de uma piada ruim. 😂",
+ "Vai tropeçar tentando impressionar alguém. 🤣",
+ "Vai morrer de curiosidade querendo saber de tudo. 👀",
+ "Vai ser derrotado por uma panela de pressão. 🍲",
+ "Vai gastar toda a energia dançando na festa. 💃",
+ "Vai morrer de vergonha depois de mandar mensagem para a pessoa errada. 📱",
+ "Vai passar a vida procurando o celular que está na mão. 😂",
+ "Vai ser vítima de uma guerra contra os mosquitos. 🦟",
+ "Vai rir tanto que vai esquecer até o próprio nome. 🤣",
+ "Vai tentar correr atrás do ônibus e perder a dignidade. 🚌"
+];
+
+function revelar(){
+ const nome=document.getElementById("nome").value.trim();
+ const idade=Number(document.getElementById("idade").value);
+
+ if(!nome){
+  alert("Digite seu nome primeiro!");
+  return;
+ }
+ if(!Number.isInteger(idade)||idade<1||idade>120){
+  alert("Digite uma idade válida!");
+  return;
+ }
+
+ document.getElementById("form").style.display="none";
+ document.getElementById("loading").style.display="block";
+
+ setTimeout(()=>{
+  const idadeFinal=idade+Math.floor(Math.random()*41)+40;
+  const hoje=new Date();
+  const data=new Date(hoje);
+  data.setFullYear(data.getFullYear()+(idadeFinal-idade));
+  data.setDate(data.getDate()+Math.floor(Math.random()*365));
+
+  const formatada=data.toLocaleDateString("pt-BR");
+
+  document.getElementById("titulo").textContent=
+   nome+", o destino falou!";
+
+  document.getElementById("data").textContent=formatada;
+  document.getElementById("anos").textContent=idadeFinal+" anos";
+  document.getElementById("causa").textContent=
+   causas[Math.floor(Math.random()*causas.length)];
+
+  document.getElementById("loading").style.display="none";
+  document.getElementById("result").style.display="block";
+ },3000);
+}
+
+function compartilhar(){
+ const texto=
+ "💀 O DZ ÚLTIMO DIA revelou meu destino!\n"+
+ document.getElementById("titulo").textContent+"\n"+
+ "📅 Data fictícia: "+document.getElementById("data").textContent+"\n"+
+ "☠️ Causa: "+document.getElementById("causa").textContent+
+ "\n😂 Faça seu teste também!";
+
+ if(navigator.share){
+  navigator.share({title:"DZ ÚLTIMO DIA",text:texto});
+ }else{
+  window.open("https://wa.me/?text="+encodeURIComponent(texto));
+ }
+}
+
+function novamente(){
+ document.getElementById("result").style.display="none";
+ document.getElementById("form").style.display="block";
+ document.getElementById("nome").value="";
+ document.getElementById("idade").value="";
+}
+</script>
+</body>
+</html>
